@@ -1,0 +1,70 @@
+body {
+    margin: 0;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-panel {
+    width: 380px;
+    min-height: 430px;
+    background: #142238;
+    color: white;
+    padding: 60px 30px;
+    text-align: center;
+    border-radius: 12px 0 0 12px;
+}
+
+.brand-panel i {
+    font-size: 65px;
+    color: #93c5fd;
+}
+
+.brand-panel h2 {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.brand-panel p {
+    color: #94a3b8;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.login-panel {
+    width: 420px;
+    min-height: 430px;
+    background: white;
+    padding: 40px;
+    border-radius: 0 12px 12px 0;
+}
+
+.login-panel h2 {
+    font-weight: bold;
+}
+
+.form-control {
+    padding: 12px;
+    margin-top: 7px;
+}
+
+.btn {
+    padding: 12px;
+}
+
+@media (max-width: 768px) {
+    .brand-panel {
+        display: none;
+    }
+
+    .login-panel {
+        width: 95%;
+        border-radius: 12px;
+    }
+}
