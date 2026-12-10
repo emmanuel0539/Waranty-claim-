@@ -1,225 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+@extends('layouts.customer')
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+@section('title', 'Dashboard')
 
-    <title>Customer Dashboard | Warranty Claim</title>
+@section('content')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<div class="welcome-card">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <h2>Welcome, {{ $customer->name }}!</h2>
 
-    <style>
+    <p class="mb-0">
+        Manage your products, warranties and claims.
+    </p>
 
-        body {
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-        }
+</div>
 
-        .sidebar {
-            width: 250px;
-            min-height: 100vh;
-            position: fixed;
-            background: #0f172a;
-            color: white;
-            padding: 25px;
-        }
+<div class="row g-3 mb-4">
 
-        .sidebar a, .sidebar span {
-            display: block;
-            color: #cbd5e1;
-            padding: 13px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            text-decoration: none;
-        }
+    @foreach([
+        ['My Products', $totalProducts, 'box-seam', 'primary'],
+        ['Total Claims', $totalClaims, 'files', 'info'],
+        ['Pending Claims', $pendingClaims, 'clock', 'warning'],
+        ['Resolved Claims', $resolvedClaims, 'check-circle', 'success']
+    ] as $stat)
 
-        .sidebar a.active {
-            background: #0f766e;
-            color: white;
-        }
+        <div class="col-md-6 col-xl-3">
 
-        .sidebar span {
-            opacity: .5;
-        }
+            <div class="stat-card">
 
-        .main-content {
-            margin-left: 250px;
-            padding: 30px;
-        }
+                <i class="bi bi-{{ $stat[2] }} text-{{ $stat[3] }}"></i>
 
-        .welcome-card {
-            background: linear-gradient(135deg, #0f766e, #115e59);
-            color: white;
-            padding: 35px;
-            border-radius: 18px;
-        }
+                <p class="text-secondary mt-3 mb-0">
+                    {{ $stat[0] }}
+                </p>
 
-        .stat-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,.04);
-        }
+                <h2>{{ $stat[1] }}</h2>
 
-        @media(max-width: 768px) {
+            </div>
 
-            .sidebar {
-                position: relative;
-                width: 100%;
-                min-height: auto;
-            }
-
-            .main-content {
-                margin-left: 0;
-                padding: 18px;
-            }
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-<aside class="sidebar">
-
-    <h4 class="mb-5">
-        <i class="bi bi-shield-check text-info"></i>
-        Warranty Claim
-    </h4>
-
-    <small class="text-secondary">CUSTOMER PORTAL</small>
-
-    <a href="{{ route('customer.dashboard') }}"
-       class="active mt-3">
-
-        <i class="bi bi-grid me-2"></i> Dashboard
-
-    </a>
-
-    <span><i class="bi bi-box me-2"></i> My Products</span>
-
-    <span><i class="bi bi-file-plus me-2"></i> Submit Claim</span>
-
-    <span><i class="bi bi-clipboard-check me-2"></i> My Claims</span>
-
-    <span><i class="bi bi-person me-2"></i> My Profile</span>
-
-    <form action="{{ route('logout') }}"
-          method="POST"
-          class="mt-5">
-
-        @csrf
-
-        <button class="btn btn-outline-light w-100">
-
-            <i class="bi bi-box-arrow-right me-2"></i>
-
-            Logout
-
-        </button>
-
-    </form>
-
-</aside>
-
-<main class="main-content">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <h4>Customer Dashboard</h4>
-
-        <span>
-            <i class="bi bi-person-circle me-2"></i>
-            {{ $customer->name }}
-        </span>
-
-    </div>
-
-    @if(session('success'))
-
-        <div class="alert alert-success">
-            {{ session('success') }}
         </div>
 
-    @endif
+    @endforeach
 
-    <div class="welcome-card mb-4">
+</div>
 
-        <h2>Welcome, {{ $customer->name }}!</h2>
+<div class="content-card">
 
-        <p class="mb-0">
-
-            Manage your products and track your warranty claims.
-
-        </p>
-
-    </div>
+    <h5 class="mb-4">Quick Actions</h5>
 
     <div class="row g-3">
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-4">
 
-            <div class="stat-card">
+            <a href="{{ route('customer.products.create') }}"
+               class="btn btn-teal w-100">
 
-                <i class="bi bi-box-seam fs-2 text-primary"></i>
+                <i class="bi bi-plus-circle me-2"></i>
+                Register Product
 
-                <p class="text-secondary mt-3">My Products</p>
-
-                <h2>{{ $totalProducts }}</h2>
-
-            </div>
+            </a>
 
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-4">
 
-            <div class="stat-card">
+            <a href="{{ route('customer.products.index') }}"
+               class="btn btn-outline-primary w-100">
 
-                <i class="bi bi-files fs-2 text-info"></i>
+                <i class="bi bi-box-seam me-2"></i>
+                View My Products
 
-                <p class="text-secondary mt-3">Total Claims</p>
-
-                <h2>{{ $totalClaims }}</h2>
-
-            </div>
+            </a>
 
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-4">
 
-            <div class="stat-card">
+            <a href="{{ route('customer.profile.edit') }}"
+               class="btn btn-outline-secondary w-100">
 
-                <i class="bi bi-clock fs-2 text-warning"></i>
+                <i class="bi bi-person me-2"></i>
+                Update Profile
 
-                <p class="text-secondary mt-3">Pending Claims</p>
-
-                <h2>{{ $pendingClaims }}</h2>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="stat-card">
-
-                <i class="bi bi-check-circle fs-2 text-success"></i>
-
-                <p class="text-secondary mt-3">Resolved Claims</p>
-
-                <h2>{{ $resolvedClaims }}</h2>
-
-            </div>
+            </a>
 
         </div>
 
     </div>
 
-</main>
+</div>
 
-</body>
-</html>
+@endsection

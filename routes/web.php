@@ -97,8 +97,37 @@ Route::prefix('customer')
         Route::get('/dashboard', [
             CustomerDashboardController::class, 'index'
         ])->name('dashboard');
-    });
 
+        Route::get('/profile', [
+            \App\Http\Controllers\Customer\ProfileController::class,
+            'edit'
+        ])->name('profile.edit');
+
+        Route::put('/profile', [
+            \App\Http\Controllers\Customer\ProfileController::class,
+            'update'
+        ])->name('profile.update');
+
+        Route::get('/products', [
+            \App\Http\Controllers\Customer\PurchasedProductController::class,
+            'index'
+        ])->name('products.index');
+
+        Route::get('/products/create', [
+            \App\Http\Controllers\Customer\PurchasedProductController::class,
+            'create'
+        ])->name('products.create');
+
+        Route::post('/products', [
+            \App\Http\Controllers\Customer\PurchasedProductController::class,
+            'store'
+        ])->name('products.store');
+
+        Route::get('/products/{purchase}/receipt', [
+            \App\Http\Controllers\Customer\PurchasedProductController::class,
+            'receipt'
+        ])->name('products.receipt');
+    });
 /*
 |--------------------------------------------------------------------------
 | Logout
